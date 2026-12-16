@@ -24,10 +24,10 @@ run_menu() {
   while :; do
     printf '%s\n' \
       '1) Upgrade' '2) Bloatware' '3) Recommended' '4) Driver' \
-      '5) Browser' '6) Development' '7) Player' '8) Messenger' \
-      '9) Downloader' '10) VPN' '11) Virtualization' '12) RemoteDesktop' \
-      '13) ScreenRecorder' '14) Services' '15) Configs' '16) Quit'
-    printf '%s' 'Enter your choice [1-16]: '
+      '5) Browser' '6) Development' '7) AI' '8) Player' '9) Messenger' \
+      '10) Downloader' '11) VPN' '12) Virtualization' '13) RemoteDesktop' \
+      '14) ScreenRecorder' '15) Services' '16) Configs' '17) Quit'
+    printf '%s' 'Enter your choice [1-17]: '
     IFS= read -r choice || exit 0
     case "$choice" in
       1) run_remote_script upgrade.sh ;;
@@ -36,16 +36,17 @@ run_menu() {
       4) run_remote_script driver.sh ;;
       5) run_remote_script browser.sh ;;
       6) run_remote_script development.sh ;;
-      7) run_remote_script player.sh ;;
-      8) run_remote_script messenger.sh ;;
-      9) run_remote_script downloader.sh ;;
-      10) run_remote_script vpn.sh ;;
-      11) run_remote_script virtualization.sh ;;
-      12) run_remote_script remote-desktop.sh ;;
-      13) run_remote_script screen-recorder.sh ;;
-      14) run_remote_script services.sh ;;
-      15) run_remote_script configs.sh ;;
-      16) printf '%s\n' 'Exiting DistroMate installer. Thank you for using DistroMate!'; return 0 ;;
+      7) run_remote_script ai.sh ;;
+      8) run_remote_script player.sh ;;
+      9) run_remote_script messenger.sh ;;
+      10) run_remote_script downloader.sh ;;
+      11) run_remote_script vpn.sh ;;
+      12) run_remote_script virtualization.sh ;;
+      13) run_remote_script remote-desktop.sh ;;
+      14) run_remote_script screen-recorder.sh ;;
+      15) run_remote_script services.sh ;;
+      16) run_remote_script configs.sh ;;
+      17) printf '%s\n' 'Exiting DistroMate installer. Thank you for using DistroMate!'; return 0 ;;
       *) printf '%s\n' "[WARNING] Invalid option $choice" >&2 ;;
     esac
     printf '\n'
