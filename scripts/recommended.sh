@@ -30,10 +30,13 @@ main() {
     winget.exe install -e --id Microsoft.DotNet.DesktopRuntime.7
     winget.exe install -e --id Microsoft.DotNet.DesktopRuntime.8
     winget.exe install -e --id Microsoft.DotNet.DesktopRuntime.9
+    winget.exe install -e --id Microsoft.DotNet.Native.Runtime
     winget.exe install -e --id Microsoft.DotNet.Runtime.6
     winget.exe install -e --id Microsoft.DotNet.Runtime.7
     winget.exe install -e --id Microsoft.DotNet.Runtime.8
     winget.exe install -e --id Microsoft.DotNet.Runtime.9
+    winget.exe install -e --id Microsoft.UI.Xaml.2.8
+    winget.exe install -e --id Microsoft.VCLibs.14
     winget.exe install -e --id Microsoft.VCLibs.Desktop.14
     winget.exe install -e --id Microsoft.VCRedist.2005.x64
     winget.exe install -e --id Microsoft.VCRedist.2005.x86
@@ -49,7 +52,12 @@ main() {
     winget.exe install -e --id Microsoft.VCRedist.2015+.x64
     winget.exe install -e --id Microsoft.VCRedist.2015+.x86
     winget.exe install -e --id Microsoft.VSTOR
+    winget.exe install -e --id Microsoft.WindowsAppRuntime.1.7
+    winget.exe install -e --id Microsoft.WindowsAppRuntime.1.8
+    winget.exe install -e --id Microsoft.WindowsAppRuntime.2
     winget.exe install -e --id Microsoft.WindowsTerminal
+    winget.exe install -e --id Nvidia.PhysX
+    winget.exe install -e --id Oracle.JavaRuntimeEnvironment
     winget.exe install -e --id RARLab.WinRAR
 
     cat > ~/.local/bin/xdg-open <<'EOF'
