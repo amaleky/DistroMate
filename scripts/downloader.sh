@@ -7,13 +7,21 @@ main() {
     case "$DETECTED_DISTRO" in
     "debian")
       MDM_APP_PACKAGE="/tmp/mdm.deb"
-      curl -fL "$(curl -fsSL "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases/latest" | jq -r '.assets[] | select(.name | endswith("linux-'"$DEB_ARCH"'.deb")) | .browser_download_url')" -o "$MDM_APP_PACKAGE"
+      ensure_packages "jq"
+      MDM_ARCH="$SYSTEM_ARCH"
+      [ "$MDM_ARCH" = "amd64" ] && MDM_ARCH="x86_64"
+      MDM_DOWNLOAD_URL="$(curl -fsSL "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases/latest" | jq -er --arg arch "$MDM_ARCH" '.assets[] | select(.name | endswith("linux-\($arch).deb")) | .browser_download_url')"
+      curl -fL "$MDM_DOWNLOAD_URL" -o "$MDM_APP_PACKAGE"
       ensure_packages "$MDM_APP_PACKAGE"
       rm -rfv "$MDM_APP_PACKAGE"
       ;;
     "fedora")
       MDM_APP_PACKAGE="/tmp/mdm.rpm"
-      curl -fL "$(curl -fsSL "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases/latest" | jq -r '.assets[] | select(.name | endswith("linux-'"$DEB_ARCH"'.rpm")) | .browser_download_url')" -o "$MDM_APP_PACKAGE"
+      ensure_packages "jq"
+      MDM_ARCH="$SYSTEM_ARCH"
+      [ "$MDM_ARCH" = "amd64" ] && MDM_ARCH="x86_64"
+      MDM_DOWNLOAD_URL="$(curl -fsSL "https://api.github.com/repos/anefzaoui/misterdownloadmanager/releases/latest" | jq -er --arg arch "$MDM_ARCH" '.assets[] | select(.name | endswith("linux-\($arch).rpm")) | .browser_download_url')"
+      curl -fL "$MDM_DOWNLOAD_URL" -o "$MDM_APP_PACKAGE"
       ensure_packages "$MDM_APP_PACKAGE"
       rm -rfv "$MDM_APP_PACKAGE"
       ;;
